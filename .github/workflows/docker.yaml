@@ -18,31 +18,7 @@ jobs:
     name: Pull
     runs-on: ubuntu-latest
     steps:
-      - name: 打印磁盘，方便定位
-        run: df -h / && df -i /
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@v2
-        with:
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          swap-storage: true
-      - name: Maximize build space
-        uses: easimon/maximize-build-space@master
-        with:
-          root-reserve-mb: 512
-          remove-dotnet: 'true'
-          remove-android: 'true'
-          remove-haskell: 'true'
-      - name: Prune docker
-        run: |
-          docker system prune -af --volumes
-          docker builder prune -af
-      - name: Checkout Code
-        uses: actions/checkout@v4
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+     
       - name: Before freeing up disk space
         run: |
           echo "Before freeing up disk space"
@@ -60,8 +36,8 @@ jobs:
           remove-dotnet: 'true'
           remove-haskell: 'true'
           # 如果空间还是不够用，可以把以下开启，清理出更多空间
-          # remove-android: 'true'
-          # remove-codeql: 'true'
+          remove-android: 'true'
+          remove-codeql: 'true'
           build-mount-path: '/var/lib/docker/'
 
       - name: Restart docker
