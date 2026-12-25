@@ -1,1 +1,1 @@
-hashicorp/consul:1.19.2
+ ghcr.io/kafbat/kafka-ui:latest
